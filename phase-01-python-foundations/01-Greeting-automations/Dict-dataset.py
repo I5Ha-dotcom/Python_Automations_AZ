@@ -25,7 +25,7 @@ def display_header() -> None:
     print("="*40)
 
 def get_username()-> str:
-    return input("\nEnter your username: ").strip().caseefold()
+    return input("\nEnter your username: ").strip().casefold()
 
 def find_user(username : str) -> dict[str , str] | None:
     return USERS.get(username)
