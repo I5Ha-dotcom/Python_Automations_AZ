@@ -1,3 +1,5 @@
+from dictionary_users.py import users
+
 APP_NAME = "Hello Automation"
 APP_VERSION = "1.0.0"
 
