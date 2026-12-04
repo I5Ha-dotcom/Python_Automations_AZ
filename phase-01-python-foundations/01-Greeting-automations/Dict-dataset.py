@@ -43,9 +43,9 @@ def display_welcome_message( username: str , user: dict[str, str] |None, ) -> No
     print(f"Access      :  Registered user") # what happens if typed f and not access  any value
     
 
-def display_applicaiton_info() -> None:
-    print(f"\nApplicaiton : {APP_NAME}")
-    print(f" Version     : {APP_VERSION)")
+def display_application_info() -> None:
+    print(f"\nApplication : {APP_NAME}")
+    print(f" Version     : {APP_VERSION}")
     print("Status      : Running successfully") # why status
 
 
@@ -58,7 +58,7 @@ def main() -> None:
     display_welcome_message(username,user)
     display_application_info()
 
-    print( "\n + "=" * 40 )
+    print( "\n" + "=" * 40 )
 
 if __name__ == "__main__":
    main()
