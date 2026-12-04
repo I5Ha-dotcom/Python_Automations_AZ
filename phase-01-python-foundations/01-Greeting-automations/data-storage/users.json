@@ -1,0 +1,37 @@
+
+{
+  "users": [
+    {
+      "user_id": "U001",
+      "username": "alex",
+      "full_name": "Alex Johnson",
+      "role": "Administrator",
+      "department": "IT Operations",
+      "status": "Active"
+    },
+    {
+      "user_id": "U002",
+      "username": "sarah",
+      "full_name": "Sarah Williams",
+      "role": "Developer",
+      "department": "Software Engineering",
+      "status": "Active"
+    },
+    {
+      "user_id": "U003",
+      "username": "james",
+      "full_name": "James Brown",
+      "role": "Technician",
+      "department": "IT Support",
+      "status": "Active"
+    },
+    {
+      "user_id": "U004",
+      "username": "emma",
+      "full_name": "Emma Davis",
+      "role": "Analyst",
+      "department": "Cybersecurity",
+      "status": "Inactive"
+    }
+  ]
+}
