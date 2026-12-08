@@ -1,13 +1,14 @@
 import math
 from typing import TypeAlias
 Number: TypeAlias = int | float
+expected_type : TypeAlias = type | tuple[type ...]
 
-def validate_numbers(*values:object)-> None: 
+def validate_numbers(*values:object,expected_type : type |tuple,...]=(int,float))-> None: 
 
     for index,value in enumerate(values):
 
-         if isinstance(value,bool) or not isinstance(value,(int,float)): #1. First check: Is the input a valid number?
-              raise TypeError(f"Input {index+1} must be integer or float.")
+         if isinstance(value,bool) or not isinstance(value,expected_type): #1. First check: Is the input a valid number?
+              raise TypeError(f"Input {index+1} must be {expected_type}.")
          if isinstance(value,float) and not math.isfinite(value):   #2. Second check: Is the float finite?
               raise ValueError(f"Input {index+1} must be finite number.")
 
