@@ -2,9 +2,121 @@ import math
 from typing import TypeAlias
 Number: TypeAlias = int | float
 
-def validate_numbers(*values:object)-> None:
+def validate_numbers(*values:object)-> None: 
+
     for index,value in enumerate(values):
-         if isinstance(value,bool) or not isinstance(value,(int,float)):
-              raise TypeError("All inputs must be integers or floats.")
-         if isinstance(value,float) and not math.isfinite(value):
-              raise ValueError("All inputs must be finite numbers.")
+
+         if isinstance(value,bool) or not isinstance(value,(int,float)): #1. First check: Is the input a valid number?
+              raise TypeError(f"Input {index+1} must be integer or float.")
+         if isinstance(value,float) and not math.isfinite(value):   #2. Second check: Is the float finite?
+              raise ValueError(f"Input {index+1} must be finite number.")
+
+
+def validate_result(result: Number) -> Number:
+
+    if isinstance(result, float) and not math.isfinite(result): # is the result float finite?
+        raise OverflowError("Calculation produced as invalid result.")
+    return result
+
+def addition(a : Number, b: Number) -> Number:
+    validate_number(a,b)
+    return validate_result(a+b)
+
+def substraction(a:Number, b:Number) -> Number:
+    validate_numbers(a,b)
+    return validate_result(a-b)
+
+def multiplication(a:Number, b:Number) -> Number:
+    validate_numbers(a,b)
+    return validate_result(a*b)
+
+def division(a:Number, b:Number) -> float:
+    validate_numbers(a,b)
+
+    if b==0:
+        raise = ZeroDivisionError("Cannot divide by zero.")
+    try:
+        result =a/b
+
+    except OverflowError as error:
+        raise OverflowError("Dvision exceeded the supported range.") from error
+        
+        
+    return validate_result(a-b)
+
+def modulus(a: Number , b: Number) -> Number:
+    validate_numbers(a,b)    
+    if b ==0:          # edge case
+        raise ZeroDivisionError("Cannot calculate modulus by zero.")
+
+    return validate_result(a % b)
+
+def exponentiation(a: Number, b: Number) -> Number:
+    validate_numbers(a, b)
+
+    try:
+        result = a**b
+    except (OverflowError,ZeroDivisionError) as error:
+        raise type(error)("Invalid exponentiation operation.") from error
+
+   if isinstance(result, complex):
+       raise ValueError("Complex results are not supported.")
+
+  return validate_result(result)
+
+def square_root(a: Number)-> float:
+    validate_number(a)
+    if a<0:
+         raise ValueError("cannot calculate real square root of a negative number.")
+    return math.sqrt(a)
+
+def absoute_difference(a:Number, b: Number) -> Number:
+    validate_number(a,b)
+    return validate_result(abs(a - b))
+
+def reciprocal(a:Number)-> float:
+    validate_number(a)
+    if a==0:
+         raise ZeroDvisionError("Zero has no reciprocal.") # 1/10^-345555
+
+    try:
+         result= 1/a
+    expect:
+         raise OverflowError("Reciprocla exceeded the supported range.") from error
+
+    return validate_result(result)
+
+def floor_value(a:Number) -> int:
+    validate_numbers(a)
+    return math.floor(a)
+
+def ceiling_value(a:Number)-> int:
+    validate_number(a)
+    return math.ceil(a)
+
+def rounding(a: Number,  ndigits: int | None = None)-> Number:
+    validate_numbers(a)
+    if ndigits is not None:
+         if isinstance(ndigits,bool)or not isisntance(ndigits,int):
+             raise TypeError("ndigits are must be integer or None.")
+    return round(a,ndigits)
+
+def minimum(*values: Number) -> Number:
+    if not values:
+        raise ValueError("At least one value is reqiured.")
+    validate_numbers(*values)
+    return min(values)
+
+def maximium(*values: Number) -> Number:
+    if not values:
+        raise ValueError("At least one value is required.")
+
+    validate_numbers(*values)
+    return max(values)
+
+
+__all__ =[ "addition", "subtraction", "multiplication", "division", "modulus", "exponentiation", "square_root","absolute_difference", "reciprocal", "floor_value", "ceiling_value", "rounding", "minimum","maximium"] 
+
+
+
+
